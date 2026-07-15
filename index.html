@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Special Day! 🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0b0f19; /* Dark starry night theme */
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+        /* Stars background effect */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%) repeat;
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .container {
+            width: 100%;
+            max-width: 410px;
+            min-height: 80vh;
+            background: rgba(15, 23, 42, 0.7); /* Translucent dark slate */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 25px 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        h1 {
+            font-size: 18pt;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+        h1 span {
+            color: #38bdf8; /* Light blue accent */
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+        .subtitle {
+            font-size: 10pt;
+            color: #64748b;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 11pt;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Sections control */
+        .page-section {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        .active-section {
+            display: block;
+        }
+
+        /* Centered Flower Container */
+        .flower-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+            width: 100%;
+        }
+        .flower-img {
+            width: 50%;
+            max-width: 180px;
+            height: auto;
+            object-fit: contain;
+            animation: flowerBloom 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* --- iOS Style Notifications (Left & Right Alignments) --- */
+        .notif-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .notif-row {
+            display: flex;
+            width: 100%;
+        }
+        .notif-left {
+            justify-content: flex-start;
+        }
+        .notif-right {
+            justify-content: flex-end;
+        }
+
+        .ios-notif {
+            width: 85%;
+            background: rgba(253, 251, 255, 0.95); /* Light crisp iOS style */
+            color: #1e1e1e;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            font-size: 10pt;
+            text-align: left;
+            animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards, wiggle 3s ease-in-out infinite alternate;
+            opacity: 0;
+        }
+        
+        /* Staggered delays and distinct wiggle directions */
+        .notif-row:nth-child(1) .ios-notif { animation-delay: 0.3s, 0.8s; }
+        .notif-row:nth-child(2) .ios-notif { animation-delay: 0.7s, 1.2s; }
+        .notif-row:nth-child(3) .ios-notif { animation-delay: 1.1s, 1.6s; }
+        .notif-row:nth-child(4) .ios-notif { animation-delay: 1.5s, 2.0s; }
+
+        .ios-header {
+            background: rgba(240, 238, 245, 0.9);
+            padding: 6px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .ios-app {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 8pt;
+            font-weight: 700;
+            color: #6d6d72;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .ios-icon {
+            width: 15px;
+            height: 15px;
+            background: #000000; /* TikTok Dark Style Icon */
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7pt;
+            color: white;
+            font-weight: bold;
+        }
+        .ios-time {
+            font-size: 8pt;
+            color: #8e8e93;
+        }
+        .ios-body {
+            padding: 12px 14px;
+            font-size: 11pt;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        /* Floating 18 Particles */
+        .particle {
+            position: absolute;
+            color: rgba(56, 189, 248, 0.5);
+            font-weight: 800;
+            font-size: 24pt;
+            pointer-events: none;
+            animation: floatUp 4.5s linear infinite;
+            z-index: 1;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+        }
+
+        /* --- Notebook Page Design --- */
+        .notebook {
+            background-color: #fffdf5; /* Warm paper color */
+            color: #2c3e50;
+            padding: 25px 20px 20px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: left;
+            margin: 15px 0;
+            background-image: linear-gradient(#e1eedb 1px, transparent 1px);
+            background-size: 100% 24px;
+            line-height: 24px;
+            border-left: 20px solid #f3ebd6;
+        }
+        /* Spiral rings on the side */
+        .notebook::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 15px;
+            bottom: 15px;
+            width: 8px;
+            background-image: radial-gradient(circle, #2d3748 40%, transparent 45%);
+            background-size: 100% 24px;
+            opacity: 0.75;
+        }
+        .notebook-date {
+            font-size: 9pt;
+            color: #7f8c8d;
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .notebook-content {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #34495e;
+            white-space: pre-line;
+            margin-bottom: 15px;
+            line-height: 24px;
+        }
+        .music-decor {
+            display: flex;
+            justify-content: space-around;
+            color: #e74c3c;
+            font-size: 14pt;
+            margin: 5px 0;
+        }
+        
+        /* Feedback Form Section */
+        .feedback-area {
+            width: 100%;
+            margin-top: 15px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 10pt;
+            resize: none;
+            outline: none;
+            margin-top: 8px;
+            transition: border-color 0.2s;
+        }
+        textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes flowerBloom {
+            from { transform: scale(0) rotate(-15deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(25px) scale(0.92); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.6) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.1) rotate(360deg); opacity: 0; }
+        }
+        /* Smooth hovering/wiggling effect to mimic actual fluid dynamics */
+        @keyframes wiggle {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(1deg); }
+            100% { transform: translateY(3px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <!-- PAGE 1: INTRO -->
+    <div id="intro" class="page-section active-section">
+        <h1 style="margin-bottom: 15px;">Happy Birthday! 🎉</h1>
+        <p style="margin-bottom: 25px; font-size: 10pt; color: #94a3b8;">Nyalain volume HP nyaa ya, terus klik tombol di bawah ini!</p>
+        <button class="btn" onclick="tampilkanKado()">Buka Kado 🎁</button>
+    </div>
+
+    <audio id="lagu" src="musik.mp3" loop></audio>
+
+    <!-- PAGE 2: HAPPY BIRTHDAY + iOS LEFT-RIGHT NOTIFICATION POPUPS -->
+    <div class="page-section" id="kadoContent">
+        <div class="subtitle">Special Day</div>
+        <h1>Happy Birthday<br><span>Sayangku Cintakuu Duniakuuu</span></h1>
+        
+        <!-- Flower Centered -->
+        <div class="flower-container">
+            <img class="flower-img" src="gerbera.png" alt="3 Bunga Gerbera">
+        </div>
+
+        <!-- Rentetan Pop-up Notifikasi Kiri-Kanan Kiri-Kanan -->
+        <div class="notif-container">
+            <!-- NOTIF 1: Kiri -->
+            <div class="notif-row notif-left">
+                <div class="ios-notif">
+                    <div class="ios-header">
+                        <div class="ios-app">
+                            <div class="ios-icon" style="background-color: #fe2c55;">💬</div>
+                            TIKTOK
+                        </div>
+                        <div class="ios-time">now</div>
+                    </div>
+                    <div class="ios-body">sehat selaluu 💖</div>
+                </div>
+            </div>
+
+            <!-- NOTIF 2: Kanan -->
+            <div class="notif-row notif-right">
+                <div class="ios-notif">
+                    <div class="ios-header">
+                        <div class="ios-app">
+                            <div class="ios-icon" style="background-color: #25f4ee; color: #000;">💬</div>
+                            TIKTOK
+                        </div>
+                        <div class="ios-time">now</div>
+                    </div>
+                    <div class="ios-body">always semangattt yaaaa teteh teknik ⭐</div>
+                </div>
+            </div>
+
+            <!-- NOTIF 3: Kiri -->
+            <div class="notif-row notif-left">
+                <div class="ios-notif">
+                    <div class="ios-header">
+                        <div class="ios-app">
+                            <div class="ios-icon" style="background-color: #fe2c55;">💬</div>
+                            TIKTOK
+                        </div>
+                        <div class="ios-time">now</div>
+                    </div>
+                    <div class="ios-body">semangat dan terus ceria ☀️</div>
+                </div>
+            </div>
+
+            <!-- NOTIF 4: Kanan -->
+            <div class="notif-row notif-right">
+                <div class="ios-notif">
+                    <div class="ios-header">
+                        <div class="ios-app">
+                            <div class="ios-icon" style="background-color: #25f4ee; color: #000;">💬</div>
+                            TIKTOK
+                        </div>
+                        <div class="ios-time">now</div>
+                    </div>
+                    <div class="ios-body">Yesss kita seumuran sampe Oktober 🎂</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Button to Page 3 -->
+        <button class="btn" onclick="goNext()">Next ➔</button>
+    </div>
+
+    <!-- PAGE 3: NOTEBOOK LYRICS (SLIDE 2) -->
+    <div class="page-section" id="notebookContent1">
+        <div class="subtitle" style="margin-bottom: 10px;">Hope & Wish - Part 1</div>
+        
+        <!-- Notebook Lined Page -->
+        <div class="notebook">
+            <div class="notebook-date">
+                <span>Date: 15 / 07 / 2026</span>
+                <span>🎵</span>
+            </div>
+            <div class="music-decor">🎵 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎶 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎵</div>
+            <div class="notebook-content" id="wishText1">
+Semoga di umur yang baru ini,
+semua langkah Teteh Teknik selalu
+dimudahkan. Terus jadi orang baik,
+dan jangan pernah bosen buat
+berproses yaa! ✨
+            </div>
+            <div class="music-decor">🎶 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎵 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎶</div>
+        </div>
+
+        <button class="btn" onclick="goNext2()">Next ➔</button>
+    </div>
+
+    <!-- PAGE 4: NOTEBOOK LYRICS (SLIDE 3) -->
+    <div class="page-section" id="notebookContent2">
+        <div class="subtitle" style="margin-bottom: 10px;">Hope & Wish - Part 2</div>
+        
+        <!-- Notebook Lined Page -->
+        <div class="notebook">
+            <div class="notebook-date">
+                <span>Date: 15 / 07 / 2026</span>
+                <span>🎵</span>
+            </div>
+            <div class="music-decor">🎵 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎶 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎵</div>
+            <div class="notebook-content" id="wishText2">
+Apapun mimpi dan target kamuuu ke depan,
+semoga satu per satu bisa terwujud.
+Ingat yaa, kalau cape istirahat,
+jangan dipaksain. 
+
+You're doing great! 🤍
+            </div>
+            <div class="music-decor">🎶 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎵 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎶</div>
+        </div>
+
+        <button class="btn" onclick="goNext3()">Next ➔</button>
+    </div>
+
+    <!-- PAGE 5: KESAN KESAN (SLIDE 4) -->
+    <div class="page-section" id="kesanContent">
+        <div class="subtitle" style="margin-bottom: 10px;">The End</div>
+        
+        <div class="notebook" style="min-height: auto; margin-bottom: 20px; padding: 20px 20px 20px 35px;">
+            <div class="notebook-content" style="font-size: 11.5pt; text-align: center; margin-bottom: 0;">
+                Makasih udah mau baca sampai akhir! Lopyuuuu
+            </div>
+        </div>
+
+        <!-- Feedback Area -->
+        <div class="feedback-area">
+            <label style="font-size: 10pt; color: #38bdf8; font-weight: bold; display: block; text-align: left;">
+                Kesan kesannya gimana nih? 👇
+            </label>
+            <textarea id="pesanKesan" placeholder="Ketik di sini dong kesan kesannya..."></textarea>
+            
+            <button class="btn" style="background-color: #000000; color: white; width: 100%; border: 1px solid rgba(56, 189, 248, 0.4);" onclick="kirimKeTikTok()">
+                Kirim Kesan & Pesan 💬
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function tampilkanKado() {
+        var audio = document.getElementById("lagu");
+        audio.play().catch(function(e){ console.log("Audio play error:", e); });
+
+        document.getElementById("intro").classList.remove("active-section");
+        document.getElementById("kadoContent").classList.add("active-section");
+
+        // Generate floating 18 particles dynamically
+        for (let i = 0; i < 8; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = '18';
+            p.style.left = Math.random() * 85 + 5 + '%';
+            p.style.animationDelay = (Math.random() * 4) + 's';
+            p.style.fontSize = Math.random() * 12 + 16 + 'pt';
+            document.body.appendChild(p);
+        }
+    }
+
+    function goNext() {
+        document.getElementById("kadoContent").classList.remove("active-section");
+        document.getElementById("notebookContent1").classList.add("active-section");
+    }
+
+    function goNext2() {
+        document.getElementById("notebookContent1").classList.remove("active-section");
+        document.getElementById("notebookContent2").classList.add("active-section");
+    }
+
+    function goNext3() {
+        document.getElementById("notebookContent2").classList.remove("active-section");
+        document.getElementById("kesanContent").classList.add("active-section");
+    }
+
+    function kirimKeTikTok() {
+        var kesan = document.getElementById("pesanKesan").value.trim();
+        if (kesan === "") {
+            alert("Ketik dulu dong kesan kesannya biar makin asyik! 😉");
+            return;
+        }
+        
+        var usernameTikTok = "daflowzzz"; 
+        var formatPesan = "Halo! Ini kesan kesanku setelah buka kado ultah dari kamu:\n\n\"" + kesan + "\"";
+        
+        // Salin otomatis ke clipboard HP
+        navigator.clipboard.writeText(formatPesan).then(function() {
+            alert("Kesan-kesan lo udah otomatis tersalin! Tinggal lo paste (tempel) di chat TikTok nanti yaa~ 😉✨");
+            
+            // Pemicu paksa langsung manggul aplikasi TikTok (deeplink) ke profil lo
+            window.location.href = "snssdk1128://user/profile/6842603845942707201?sec_uid=&unique_id=" + usernameTikTok;
+            
+            // Fallback: Jika setelah 1.5 detik aplikasi gak respons/tidak terinstall, dialihkan lewat browser web
+            setTimeout(function() {
+                window.open("https://www.tiktok.com/@" + usernameTikTok, "_blank");
+            }, 1500);
+            
+        }).catch(function(err) {
+            // Fallback jika diblokir auto-copy
+            window.location.href = "snssdk1128://user/profile/6842603845942707201?sec_uid=&unique_id=" + usernameTikTok;
+        });
+    }
+</script>
+
+</body>
+</html>
